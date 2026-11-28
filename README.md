@@ -4,7 +4,7 @@ Configure the delegation settings and subagent profiles in Delta. Install the pe
 
 ## Orchestration
 
-The primary agent mirrors OpenCode's `build` agent: it plans, delegates, and verifies without editing files or running shell commands. It delegates implementation to `worker`, research to `scout`, and independent review to `reviewer`.
+The primary agent prefers delegation when it helps, but can edit files, run commands, and check small or tightly coupled tasks directly. Use `worker` for delegated implementation, including edits and checks within its assignment, and `scout` for delegated research. Use `reviewer` for independent review of non-trivial changes, whether implemented directly or delegated.
 
 `scout`'s read-only limit is a prompt restriction, not a sandbox: `scout` has terminal access, but its profile prompt and delegated tasks forbid creating, editing, or deleting files, side-effecting shell commands, tests, builds, and formatters, and limit the terminal to read-only inspection and read-only Git commands.
 
@@ -14,7 +14,7 @@ When moving to another machine with the same Delta account, check the subagent p
 
 Alternatively, ask the Delta desktop agent to use `delta_settings` to apply only the three ChatGPT Subscription overrides in [`subagent-overrides.json`](subagent-overrides.json), leaving other profile fields and providers unchanged. The JSON is a reference, not a file to copy into Delta's settings directory.
 
-Isolated subthreads require an explicit merge into the parent, so [`AGENTS.md`](AGENTS.md) makes the orchestrator pull worker changes before reviewing them.
+Isolated subthreads require an explicit merge into the parent, so [`AGENTS.md`](AGENTS.md) directs the primary agent to pull isolated worker changes with `merge_worktrees` before reviewing them.
 
 ## Agent prompt
 
