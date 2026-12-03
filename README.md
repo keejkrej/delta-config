@@ -48,6 +48,6 @@ Z.ai limits Coding Plan use to [officially supported tools](https://docs.z.ai/de
 
 ## MCP
 
-[`mcp.json`](mcp.json) mirrors all four entries from `opencode-config`: Paper, Ambient, Mobbin, and Browse. It keeps the original commands, endpoint, and options.
+[`mcp.json`](mcp.json) mirrors all four entries from `opencode-config`: Paper, Ambient, Mobbin, and Browse. Ambient is local stdio via `ambient mcp` (requires Ambient Desktop / Rune running and `ambient` on PATH), matching Paper's local command shape.
 
 Delta does not load this file today. Its [current MCP support](https://delta.dev/docs/agents/mcp) is limited to remote HTTPS servers. If Delta adds local MCP support, use the saved values here; the file format may still need to be adapted to what Delta accepts.
